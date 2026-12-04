@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Generate a report · BrightStart{% endblock %}
+{% block description %}Build a progress report and share it with the parent.{% endblock %}
+{% block body_attrs %} class="page page--pro"{% endblock %}
+
+{% block body %}
+  {% include "includes/header_teacher.html" with active="reports" %}
+
+  <main id="main" class="main">
+    <div class="container stack">
+      <div class="pro-head">
+        <div>
+          <h1>Generate a report</h1>
+          <p class="sub">Pick a date range, add a note, then save or email the parent.</p>
+        </div>
+      </div>
+
+      <div class="report-grid">
+        <!-- Builder form -->
+        <section class="card" aria-labelledby="gr-h">
+          <h2 id="gr-h" style="margin-bottom:18px">Report details</h2>
+          <form hx-post="{% url 'learning:report_save' %}" hx-target="#report-status" hx-swap="innerHTML">
+            <div class="field">
+              <label for="student">Student</label>
+              <select class="select" id="student" name="student">
+                <option>Ava Martinez</option>
+                <option>Jordan Lee</option>
+                <option>Sam Kim</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="range">Date range</label>
+              <select class="select" id="range" name="range">
+                <option>Last 2 weeks</option>
+                <option>Last 30 days</option>
+                <option>This grading period</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="comments">Comments for the parent</label>
+              <textarea class="textarea" id="comments" name="comments" placeholder="Ava is making steady progress on fractions…"></textarea>
+            </div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <button class="btn btn--ghost" type="submit" name="action" value="save">Save</button>
+              <button class="btn btn--sun" type="submit" name="action" value="email">Email Parent</button>
+            </div>
+            <div id="report-status" aria-live="polite" style="margin-top:16px"></div>
+          </form>
+        </section>
+
+        <!-- Live preview -->
+        <section aria-labelledby="pv-h">
+          <p class="panel__title" id="pv-h" style="margin-bottom:12px">Report Preview</p>
+          <div class="preview-stack">
+            <div class="preview-card">
+              <h4>Scores by Subject</h4>
+              <div class="bars">
+                <div class="bar-row"><span>Fractions</span><span class="bar-track"><span class="bar-fill bar-fill--coral" style="width:64%"></span></span><span class="bar-val">64%</span></div>
+                <div class="bar-row"><span>Multiplication</span><span class="bar-track"><span class="bar-fill" style="width:88%"></span></span><span class="bar-val">88%</span></div>
+                <div class="bar-row"><span>Reading</span><span class="bar-track"><span class="bar-fill bar-fill--amber" style="width:79%"></span></span><span class="bar-val">79%</span></div>
+                <div class="bar-row"><span>Main idea</span><span class="bar-track"><span class="bar-fill" style="width:91%"></span></span><span class="bar-val">91%</span></div>
+              </div>
+            </div>
+            <div class="preview-card">
+              <h4>Strengths and Skills to Practice</h4>
+              <ul class="list-plain">
+                <li><strong>Strength:</strong> multiplication facts and finding the main idea.</li>
+                <li><strong>Practice:</strong> adding fractions with unlike denominators.</li>
+              </ul>
+            </div>
+            <div class="preview-card">
+              <h4>At-Home Practice</h4>
+              <ul class="list-plain">
+                <li>Cut a sandwich into halves and quarters, then ask how many quarters make a half.</li>
+                <li>Play "fraction of the day" with measuring cups while cooking.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  {% include "includes/footer.html" with tagline="BrightStart for teachers." %}
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Student progress · BrightStart{% endblock %}
+{% block description %}Teacher dashboard: skill gaps, learning barrier, and score trend.{% endblock %}
+{% block body_attrs %} class="page page--pro"{% endblock %}
+
+{% block body %}
+  {% include "includes/header_teacher.html" with active="progress" %}
+
+  <main id="main" class="main">
+    <div class="container">
+      <div class="review-grid">
+        <!-- Student list -->
+        <aside class="panel" aria-labelledby="sl-h">
+          <p class="panel__title" id="sl-h">My Students</p>
+          <ul class="student-list">
+            <li><a href="{% url 'learning:teacher_review' %}" aria-current="true"><span class="avatar-chip">AM</span> Ava Martinez</a></li>
+            <li><a href="#"><span class="avatar-chip">JL</span> Jordan Lee</a></li>
+            <li><a href="#"><span class="avatar-chip">SK</span> Sam Kim</a></li>
+          </ul>
+        </aside>
+
+        <!-- Student detail -->
+        <section class="stack">
+          <div class="pro-head">
+            <div>
+              <h1>Ava Martinez</h1>
+              <p class="sub">Grade 4, working on math and reading. Last seen today.</p>
+            </div>
+            <a class="btn" href="{% url 'learning:teacher_report' %}">Generate Report</a>
+          </div>
+
+          <div class="data-grid">
+            <!-- Skill gaps -->
+            <div class="panel" aria-labelledby="sg-h">
+              <p class="panel__title" id="sg-h">Skill Gaps</p>
+              <div class="chip-list">
+                <span class="chip"><span class="dot dot--red"></span> Adding unlike fractions</span>
+                <span class="chip"><span class="dot dot--amber"></span> Fraction word problems</span>
+                <span class="chip"><span class="dot dot--green"></span> Comparing fractions <em style="margin-left:auto;color:var(--success);font-style:normal">Mastered</em></span>
+              </div>
+            </div>
+
+            <!-- Learning barrier -->
+            <div class="panel" aria-labelledby="lb-h">
+              <p class="panel__title" id="lb-h">Learning Barrier</p>
+              <p class="barrier-note">Across 4 missed questions, Ava added numerators and denominators without finding a common denominator.</p>
+              <div class="barrier-cause">
+                <p class="barrier-cause__label">Likely cause</p>
+                <p class="barrier-cause__skill"><span class="dot"></span> Equivalent fractions <span class="barrier-cause__type">Missing prerequisite</span></p>
+              </div>
+            </div>
+
+            <!-- Score trend -->
+            <div class="panel span-2" aria-labelledby="st-h">
+              <p class="panel__title" id="st-h">Score Trend <span style="font-weight:500;color:var(--ink-soft)">(last 6 quizzes)</span></p>
+              <svg viewBox="0 0 640 220" width="100%" height="200" role="img" aria-label="Score trend rising from 55% to 82% over six quizzes">
+                <!-- gridlines -->
+                <g stroke="#E3EAF2" stroke-width="1">
+                  <line x1="40" y1="30"  x2="620" y2="30"/>
+                  <line x1="40" y1="80"  x2="620" y2="80"/>
+                  <line x1="40" y1="130" x2="620" y2="130"/>
+                  <line x1="40" y1="180" x2="620" y2="180"/>
+                </g>
+                <!-- y labels -->
+                <g fill="#7E8EA0" font-size="12" font-family="Lexend, sans-serif" font-weight="700">
+                  <text x="12" y="34">100</text><text x="18" y="84">80</text><text x="18" y="134">60</text><text x="18" y="184">40</text>
+                </g>
+                <!-- area + line: 55,58,62,70,76,82 -->
+                <polyline fill="none" stroke="#1E6AB0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+                  points="80,142 188,135 296,125 404,105 512,90 600,75"/>
+                <g fill="#1E6AB0">
+                  <circle cx="80" cy="142" r="4.5"/><circle cx="188" cy="135" r="4.5"/><circle cx="296" cy="125" r="4.5"/>
+                  <circle cx="404" cy="105" r="4.5"/><circle cx="512" cy="90" r="4.5"/><circle cx="600" cy="75" r="5.5" fill="#FFB020"/>
+                </g>
+                <g fill="#7E8EA0" font-size="12" font-family="Lexend, sans-serif" font-weight="700" text-anchor="middle">
+                  <text x="80" y="205">Q1</text><text x="188" y="205">Q2</text><text x="296" y="205">Q3</text>
+                  <text x="404" y="205">Q4</text><text x="512" y="205">Q5</text><text x="600" y="205">Q6</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  {% include "includes/footer.html" with tagline="BrightStart for teachers." %}
+{% endblock %}

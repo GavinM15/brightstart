@@ -1,0 +1,9 @@
+{# HTMX fragment: "Not quite!" help offer (storyboard panel 3) #}
+<div class="help-panel" role="group" aria-label="Help offer">
+  <h3>Not quite!</h3>
+  <p>Want help figuring it out?</p>
+  <div class="row">
+    <a class="btn btn--sun" href="{% url 'learning:tutor' %}">Yes, help me understand</a>
+    <a class="btn btn--ghost" href="{% url 'learning:quiz_retry' %}">No thanks, move on</a>
+  </div>
+</div>

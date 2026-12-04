@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Try again · BrightStart{% endblock %}
+{% block description %}Retry the question after help from the tutor.{% endblock %}
+
+{% block body %}
+  <div class="page page--student">
+    {% include "includes/header_student.html" %}
+
+    <main id="main" class="main">
+      <div class="container">
+        <section class="card quiz" aria-labelledby="q-head">
+          <div class="alert alert--info" style="margin-bottom:18px">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex:none"><path d="M12 1.8l2.9 6.26 6.84.72-5.1 4.62 1.42 6.74L12 17.6l-6.07 3.34 1.42-6.74-5.1-4.62 6.84-.72z" fill="currentColor"/></svg>
+            <span>Nice work with the tutor. Give it another try!</span>
+          </div>
+          {% include "includes/quiz_trail.html" %}
+          <p class="quiz__meta">Adding fractions quest</p>
+          <h1 class="quiz__q" id="q-head">What is <sup>1</sup>&frasl;<sub>2</sub> + <sup>1</sup>&frasl;<sub>4</sub>?</h1>
+
+          <form hx-post="{% url 'learning:quiz_retry_check' %}" hx-target="#quiz-feedback" hx-swap="innerHTML"
+                hx-on::after-request="document.querySelector('.answer[data-correct]').classList.add('is-correct'); this.querySelector('[type=submit]').disabled=true;">
+            <fieldset class="answers" style="border:0;padding:0;margin:0">
+              <legend class="visually-hidden">Choose your answer</legend>
+              <label class="answer"><input type="radio" name="answer" value="a" class="visually-hidden"><span class="answer__key">A</span> <sup>2</sup>&frasl;<sub>6</sub></label>
+              <label class="answer"><input type="radio" name="answer" value="b" class="visually-hidden"><span class="answer__key">B</span> <sup>1</sup>&frasl;<sub>6</sub></label>
+              <label class="answer" data-correct><input type="radio" name="answer" value="c" class="visually-hidden"><span class="answer__key">C</span> <sup>3</sup>&frasl;<sub>4</sub></label>
+              <label class="answer"><input type="radio" name="answer" value="d" class="visually-hidden"><span class="answer__key">D</span> <sup>2</sup>&frasl;<sub>4</sub></label>
+            </fieldset>
+
+            <div class="confidence">
+              <p class="confidence__q">Feeling more sure this time?</p>
+              <div class="confidence__opts" role="radiogroup" aria-label="How sure are you?">
+                <label class="conf conf--low"><input type="radio" name="confidence" value="low"><span class="dotc"></span> Not sure yet</label>
+                <label class="conf conf--mid"><input type="radio" name="confidence" value="mid"><span class="dotc"></span> Getting it</label>
+                <label class="conf conf--high"><input type="radio" name="confidence" value="high"><span class="dotc"></span> I've got this</label>
+              </div>
+            </div>
+
+            <div style="margin-top:20px">
+              <button class="btn" type="submit">Check my answer</button>
+            </div>
+          </form>
+
+          <div id="quiz-feedback" aria-live="polite"></div>
+        </section>
+      </div>
+    </main>
+
+    {% include "includes/footer.html" with tagline="BrightStart helps K-12 learners find their footing." %}
+  </div>
+{% endblock %}
+
+{% block scripts %}{% include "includes/answer_select_js.html" %}{% endblock %}

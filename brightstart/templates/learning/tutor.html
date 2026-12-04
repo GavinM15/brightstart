@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}AI Tutor · BrightStart{% endblock %}
+{% block description %}The BrightStart AI tutor gives one hint at a time.{% endblock %}
+
+{% block body %}
+  <div class="page page--student">
+    {% include "includes/header_student.html" with active="helper" %}
+
+    <main id="main" class="main">
+      <div class="container">
+        <div class="tutor-grid">
+          <!-- Left: the missed question -->
+          <aside class="panel missed-q" aria-labelledby="mq-h">
+            <p class="panel__title" id="mq-h">Missed question</p>
+            <p class="q-text">What is <sup>1</sup>&frasl;<sub>2</sub> + <sup>1</sup>&frasl;<sub>4</sub>?<br>Your answer: <strong>A) <sup>2</sup>&frasl;<sub>6</sub></strong></p>
+            <a class="btn" href="{% url 'learning:quiz_retry' %}">Try Again</a>
+            <button class="btn btn--ghost"
+                    hx-post="{% url 'learning:tutor_reply' %}" hx-target="#chat-log" hx-swap="beforeend">
+              Another Way
+            </button>
+          </aside>
+
+          <!-- Right: AI tutor chat -->
+          <section class="card chat" aria-labelledby="chat-h">
+            <div class="chat__head" id="chat-h">
+              {% include "includes/tutor_avatar.html" %}
+              AI Tutor
+            </div>
+
+            <div class="chat__log" id="chat-log">
+              <div class="msg msg--tutor">
+                {% include "includes/tutor_avatar.html" %}
+                <div class="bubble">No worries, let's figure it out together. How did you get <sup>2</sup>&frasl;<sub>6</sub>?</div>
+              </div>
+              <div class="msg msg--student">
+                <div class="bubble">I added the tops and the bottoms.</div>
+              </div>
+              <div class="msg msg--tutor">
+                {% include "includes/tutor_avatar.html" %}
+                <div class="bubble"><strong>Hint 1:</strong> Good thinking! But the bottom number tells us the size of the piece. Can both fractions use the same size piece first?</div>
+              </div>
+            </div>
+
+            <form class="chat__compose"
+                  hx-post="{% url 'learning:tutor_reply' %}" hx-target="#chat-log" hx-swap="beforeend"
+                  hx-on::after-request="this.reset(); document.getElementById('chat-log').scrollTop = 9e9;">
+              <label class="visually-hidden" for="msg">Type a message to the tutor</label>
+              <input class="input" id="msg" name="msg" type="text" placeholder="Type a message" autocomplete="off">
+              <button class="btn" type="submit">Send</button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    {% include "includes/footer.html" with tagline="BrightStart helps K-12 learners find their footing." %}
+  </div>
+{% endblock %}
