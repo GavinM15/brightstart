@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Choose a subject · BrightStart{% endblock %}
+{% block description %}Pick a subject and start an activity on BrightStart.{% endblock %}
+
+{% block body %}
+  <div class="page page--student">
+    {% include "includes/header_student.html" with active="home" %}
+
+    <main id="main" class="main">
+      <div class="container stack">
+        <div>
+          <h1>Where to next, explorer?</h1>
+          <p class="sub" style="color:var(--ink-soft);margin-top:4px">Pick a subject to keep moving along your trail.</p>
+        </div>
+
+        {% url 'learning:quiz' as quiz_url %}
+        <!-- Subject tiles -->
+        <div class="subject-tiles">
+          <a class="subject-tile" href="{{ quiz_url }}">
+            <span class="subject-tile__icon" aria-hidden="true"><i class="ph-bold ph-math-operations" aria-hidden="true"></i></span>
+            <span class="subject-tile__name">Math</span>
+            <span class="subject-tile__meta">3 fraction quests waiting</span>
+          </a>
+          <a class="subject-tile subject-tile--reading" href="{{ quiz_url }}">
+            <span class="subject-tile__icon" aria-hidden="true"><i class="ph-bold ph-book-open" aria-hidden="true"></i></span>
+            <span class="subject-tile__name">Reading</span>
+            <span class="subject-tile__meta">4 branching stories to explore</span>
+          </a>
+          <a class="subject-tile subject-tile--comp" href="{{ quiz_url }}">
+            <span class="subject-tile__icon" aria-hidden="true"><i class="ph-bold ph-lightbulb" aria-hidden="true"></i></span>
+            <span class="subject-tile__name">Comprehension</span>
+            <span class="subject-tile__meta">3 missions on finding the main idea</span>
+          </a>
+        </div>
+
+        <!-- Activities -->
+        <section class="card activities" aria-labelledby="act-h">
+          <h2 id="act-h" style="margin-bottom:8px">Activities</h2>
+          <div class="activity-row">
+            <div class="activity-row__info">
+              <span class="tag">Quiz</span>
+              <span class="activity-row__name">Adding fractions</span>
+              <span class="waypoints" aria-label="2 of 3 complete"><i class="done"></i><i class="done"></i><i class="here"></i></span>
+            </div>
+            <a class="btn btn--sm" href="{{ quiz_url }}">Start</a>
+          </div>
+          <div class="activity-row">
+            <div class="activity-row__info">
+              <span class="tag tag--lesson">Lesson</span>
+              <span class="activity-row__name">Fraction word problems</span>
+            </div>
+            <a class="btn btn--sm" href="{{ quiz_url }}">Start</a>
+          </div>
+          <div class="activity-row">
+            <div class="activity-row__info">
+              <span class="tag">Quiz</span>
+              <span class="activity-row__name">Comparing fractions</span>
+              <span class="waypoints" aria-label="3 of 3 complete"><i class="done"></i><i class="done"></i><i class="done"></i></span>
+            </div>
+            <a class="btn btn--sm btn--ghost" href="{{ quiz_url }}">Review</a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    {% include "includes/footer.html" with tagline="BrightStart helps K-12 learners find their footing." %}
+  </div>
+{% endblock %}

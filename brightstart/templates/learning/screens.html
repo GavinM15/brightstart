@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{# Dev launcher: links to every storyboard screen. Was index.html in the prototype. #}
+
+{% block title %}BrightStart · Screens{% endblock %}
+{% block description %}BrightStart: adaptive K-12 learning. Overview of the product screens.{% endblock %}
+
+{% block extra_head %}
+<style>
+  .hero-index { text-align:center; padding: 20px 0 10px; }
+  .sb-group { margin-top: 10px; }
+  .sb-group h2 { display:flex; align-items:center; gap:10px; margin-bottom:16px; }
+  .sb-num { background:var(--blue); color:#fff; width:34px; height:34px; border-radius:50%; display:grid; place-items:center; font-size:1rem; }
+  .screen-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap:18px; }
+  .screen-link { text-decoration:none; color:var(--ink); background:var(--paper); border:1px solid var(--line-2);
+    border-radius:var(--r-ctrl); box-shadow:var(--pop); padding:18px; display:flex; flex-direction:column; gap:6px; transition:transform .1s ease, box-shadow .15s ease; }
+  .screen-link:hover { transform:translateY(-3px); box-shadow:var(--lift); }
+  .screen-link .uc { font-size:.75rem; font-weight:800; color:var(--sun-700); letter-spacing:.04em; }
+  .screen-link .nm { font-weight:800; font-size:1.05rem; }
+  .screen-link .ds { font-size:.9rem; color:var(--ink-soft); font-weight:600; }
+</style>
+{% endblock %}
+
+{% block body_attrs %} class="page"{% endblock %}
+
+{% block body %}
+  <header class="site-header">
+    <div class="container">
+      {% url 'learning:screens' as screens_url %}{% include "includes/brand.html" with brand_href=screens_url %}
+      <span style="font-weight:700;color:var(--ink-soft)">Screen overview</span>
+    </div>
+  </header>
+
+  <main id="main" class="main">
+    <div class="container stack">
+      <div class="hero-index">
+        <p class="label">Adaptive K-12 learning</p>
+        <h1>BrightStart Screen Index</h1>
+        <p class="sub" style="color:var(--ink-soft);max-width:620px;margin:10px auto 0;font-weight:600">
+          Eight screens across two journeys: a student getting help on a missed question, and a
+          teacher reviewing progress and sharing a report. Start at the first panel and click through.
+        </p>
+      </div>
+
+      <!-- Storyboard 1 -->
+      <section class="sb-group">
+        <h2><span class="sb-num">1</span> Student Gets Help on a Missed Question</h2>
+        <div class="screen-grid">
+          <a class="screen-link" href="{% url 'learning:login' %}"><span class="uc">UC-02</span><span class="nm">Log in</span><span class="ds">Email &amp; password with error state.</span></a>
+          <a class="screen-link" href="{% url 'learning:subjects' %}"><span class="uc">UC-01</span><span class="nm">Choose a subject</span><span class="ds">Pick a subject and start an activity.</span></a>
+          <a class="screen-link" href="{% url 'learning:quiz' %}"><span class="uc">UC-10</span><span class="nm">Miss a question</span><span class="ds">"Not quite!" offers help or move on.</span></a>
+          <a class="screen-link" href="{% url 'learning:tutor' %}"><span class="uc">UC-10, UC-11</span><span class="nm">Get help from the tutor</span><span class="ds">AI tutor, one hint at a time.</span></a>
+          <a class="screen-link" href="{% url 'learning:quiz_retry' %}"><span class="uc">UC-10</span><span class="nm">Try again</span><span class="ds">Retry the question; result recorded.</span></a>
+        </div>
+      </section>
+
+      <!-- Storyboard 2 -->
+      <section class="sb-group">
+        <h2><span class="sb-num">2</span> Teacher Reviews Progress and Shares a Report</h2>
+        <div class="screen-grid">
+          <a class="screen-link" href="{% url 'learning:teacher_review' %}"><span class="uc">UC-03</span><span class="nm">Review a student</span><span class="ds">Skill gaps, learning barrier, score trend.</span></a>
+          <a class="screen-link" href="{% url 'learning:teacher_report' %}"><span class="uc">UC-04</span><span class="nm">Generate a report</span><span class="ds">Pick dates, add comments, save/email.</span></a>
+          <a class="screen-link" href="{% url 'learning:parent_report' %}"><span class="uc">UC-03, UC-04</span><span class="nm">Parent reads the report</span><span class="ds">Plain-language summary + PDF.</span></a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  {% include "includes/footer.html" with tagline="BrightStart, CSIS 474 Capstone, Fall 2026." %}
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}My child's report · BrightStart{% endblock %}
+{% block description %}A plain-language progress report with at-home practice.{% endblock %}
+{% block body_attrs %} class="page page--pro"{% endblock %}
+
+{% block body %}
+  {% include "includes/header_parent.html" %}
+
+  <main id="main" class="main">
+    <div class="container report-doc stack">
+      <div class="pro-head">
+        <div>
+          <p class="label">This week's update</p>
+          <h1>Ava's Report</h1>
+          <p class="sub">Grade 4. Prepared by Ms. Carter for the weeks of November 3-14.</p>
+        </div>
+        <a class="btn btn--ghost" href="#" download>
+          <i class="ph-bold ph-download-simple" aria-hidden="true"></i>
+          Download PDF
+        </a>
+      </div>
+
+      <!-- Scores -->
+      <section class="card" aria-labelledby="sc-h">
+        <h2 id="sc-h" style="margin-bottom:16px">How Ava is doing</h2>
+        <div class="bars">
+          <div class="bar-row"><span>Fractions</span><span class="bar-track"><span class="bar-fill bar-fill--amber" style="width:64%"></span></span><span class="bar-val">Improving</span></div>
+          <div class="bar-row"><span>Multiplication</span><span class="bar-track"><span class="bar-fill" style="width:88%"></span></span><span class="bar-val">Strong</span></div>
+          <div class="bar-row"><span>Reading</span><span class="bar-track"><span class="bar-fill" style="width:79%"></span></span><span class="bar-val">Strong</span></div>
+        </div>
+      </section>
+
+      <!-- What your child is working on -->
+      <section class="card" aria-labelledby="wk-h">
+        <h2 id="wk-h" style="margin-bottom:10px">What Ava is working on</h2>
+        <p style="color:var(--ink-soft);font-weight:600">Right now Ava is learning to add fractions that have different bottom numbers (like <sup>1</sup>&frasl;<sub>2</sub> + <sup>1</sup>&frasl;<sub>4</sub>). She's doing great with multiplication and reading.</p>
+        <h3 style="margin:18px 0 6px;font-size:1rem;color:var(--blue-700)">Try this at home</h3>
+        <ul class="list-plain">
+          <li>Cut a snack into halves and quarters and ask how many quarters equal one half.</li>
+          <li>While cooking, ask Ava to add <sup>1</sup>&frasl;<sub>4</sub> cup + <sup>1</sup>&frasl;<sub>4</sub> cup and measure it out.</li>
+        </ul>
+      </section>
+
+      <!-- Note from the teacher -->
+      <section class="card" aria-labelledby="nt-h">
+        <h2 id="nt-h" style="margin-bottom:12px">Note from the Teacher</h2>
+        <blockquote class="teacher-note">
+          <p>“Ava has been persistent this week and uses the tutor's hints well. A little practice with equal pieces at home will help it click. Thank you for your support!”</p>
+          <p class="teacher-note__by">Ms. Carter, Grade 4 teacher</p>
+        </blockquote>
+      </section>
+    </div>
+  </main>
+
+  {% include "includes/footer.html" with tagline="BrightStart for families." %}
+{% endblock %}

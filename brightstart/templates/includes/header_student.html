@@ -1,0 +1,12 @@
+{# Student header. Pass active="home" or active="helper" to highlight the current page. #}
+<header class="site-header">
+  <div class="container">
+    {% url 'learning:subjects' as home_url %}{% include "includes/brand.html" with brand_href=home_url %}
+    <nav class="nav" aria-label="Student">
+      <a href="{{ home_url }}"{% if active == "home" %} aria-current="page"{% endif %}>Home</a>
+      <a href="{% url 'learning:tutor' %}"{% if active == "helper" %} aria-current="page"{% endif %}>Helper</a>
+      <a href="#">My Interests</a>
+      <a class="nav__icon" href="#" aria-label="Your account"><i class="ph-bold ph-user" aria-hidden="true"></i></a>
+    </nav>
+  </div>
+</header>

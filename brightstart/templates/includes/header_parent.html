@@ -1,0 +1,11 @@
+{# Parent header. #}
+<header class="site-header">
+  <div class="container">
+    {% url 'learning:parent_report' as child_url %}{% include "includes/brand.html" with brand_href=child_url %}
+    <nav class="nav" aria-label="Parent">
+      <a href="{{ child_url }}" aria-current="page">My Child</a>
+      <a href="#">Reports</a>
+      <a class="nav__icon" href="#" aria-label="Your account"><i class="ph-bold ph-user" aria-hidden="true"></i></a>
+    </nav>
+  </div>
+</header>

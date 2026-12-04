@@ -1,0 +1,9 @@
+<!-- Client-side answer-selection highlight -->
+<script>
+  document.querySelectorAll('.answer').forEach(function (el) {
+    el.addEventListener('click', function () {
+      document.querySelectorAll('.answer').forEach(function (a) { a.classList.remove('is-selected'); });
+      el.classList.add('is-selected');
+    });
+  });
+</script>

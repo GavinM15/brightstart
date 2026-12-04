@@ -1,0 +1,11 @@
+{# Teacher header. Pass active="progress" or active="reports" to highlight the current page. #}
+<header class="site-header">
+  <div class="container">
+    {% url 'learning:teacher_review' as review_url %}{% include "includes/brand.html" with brand_href=review_url %}
+    <nav class="nav" aria-label="Teacher">
+      <a href="{{ review_url }}"{% if active == "progress" %} aria-current="page"{% endif %}>Student Progress</a>
+      <a href="{% url 'learning:teacher_report' %}"{% if active == "reports" %} aria-current="page"{% endif %}>Reports</a>
+      <a class="nav__icon" href="#" aria-label="Your account"><i class="ph-bold ph-user" aria-hidden="true"></i></a>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Log in · BrightStart{% endblock %}
+{% block description %}BrightStart: adaptive K-12 learning. Sign in to continue.{% endblock %}
+{% block body_attrs %} class="page page--student"{% endblock %}
+
+{% block body %}
+  <div class="trail-bg" aria-hidden="true"></div>
+
+  <main id="main" class="center-screen">
+    <div class="login-wrap">
+      <div class="login-card">
+        <!-- Characteristic hero: the trail toward a sunrise, with the star companion -->
+        <svg class="login-scene" viewBox="0 0 430 180" role="img" aria-label="A winding trail leading over rolling hills toward a rising sun, with a friendly star overhead.">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#EAF3F8"/><stop offset="1" stop-color="#FFF3DA"/>
+            </linearGradient>
+          </defs>
+          <rect width="430" height="180" fill="url(#sky)"/>
+          <!-- sun -->
+          <circle cx="215" cy="150" r="54" fill="#FFD67A"/>
+          <circle cx="215" cy="150" r="54" fill="none"/>
+          <!-- hills -->
+          <path d="M0 150 Q110 108 215 132 T430 118 V180 H0 Z" fill="#4E86BE"/>
+          <path d="M0 162 Q120 128 230 150 T430 140 V180 H0 Z" fill="#1E6AB0"/>
+          <!-- winding dashed trail -->
+          <path d="M215 180 C 200 150 250 140 235 118 C 222 100 190 100 205 80"
+                fill="none" stroke="#FFFDF7" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12"/>
+          <!-- star companion -->
+          <path d="M330 44l4.2 9 9.8 1-7.3 6.6 2 9.7-8.7-5-8.6 5 2-9.7-7.4-6.6 9.9-1z"
+                fill="#FFB020" stroke="#13293D" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+
+        <div class="login-body">
+          {% url 'learning:screens' as screens_url %}{% include "includes/brand.html" with brand_href=screens_url stroke="1.2" %}
+          <h1>Ready for today's adventure?</h1>
+          <p class="tagline">Log in and pick up where you left off.</p>
+
+          <div id="login-msg" aria-live="polite" style="margin-bottom:14px"></div>
+
+          <form hx-post="{% url 'learning:login_submit' %}" hx-target="#login-msg" hx-swap="innerHTML">
+            <div class="field">
+              <label for="email">Email</label>
+              <input class="input" id="email" name="email" type="email" placeholder="you@school.edu" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="password">Password</label>
+              <input class="input" id="password" name="password" type="password" placeholder="••••••••" autocomplete="current-password" required>
+            </div>
+            <button class="btn btn--sun btn--block" type="submit">Log in</button>
+          </form>
+
+          <a class="forgot" href="#">Forgot your password?</a>
+        </div>
+      </div>
+
+      <p class="form-nav">
+        New to BrightStart? <a href="{% url 'learning:subjects' %}">Start your trail →</a>
+      </p>
+    </div>
+  </main>
+{% endblock %}
