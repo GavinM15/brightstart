@@ -59,3 +59,7 @@ class HtmxEndpointTests(TestCase):
     def test_post_without_csrf_token_is_rejected(self):
         resp = self.client.post(reverse("learning:quiz_check"))
         self.assertEqual(resp.status_code, 403)
+
+    def test_login_without_csrf_token_is_rejected(self):
+        resp = self.client.post(reverse("learning:login_submit"))
+        self.assertEqual(resp.status_code, 403)
