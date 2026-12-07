@@ -28,12 +28,12 @@ class PageTests(TestCase):
                 # No leftover prototype links like href="quiz.html"
                 self.assertNotRegex(resp.content.decode(), r'(href|hx-get|hx-post)="[\w/-]+\.html"')
 
-
+# Bug fix complete
 class HtmxEndpointTests(TestCase):
     def setUp(self):
         # Enforce CSRF like a real browser would.
         self.client = self.client_class(enforce_csrf_checks=True)
-
+    
     def _csrf_token(self):
         self.client.get(reverse("learning:login"))
         return self.client.cookies["csrftoken"].value
