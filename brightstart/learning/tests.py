@@ -63,3 +63,55 @@ class HtmxEndpointTests(TestCase):
     def test_login_without_csrf_token_is_rejected(self):
         resp = self.client.post(reverse("learning:login_submit"))
         self.assertEqual(resp.status_code, 403)
+
+class LearningModelTests(TestCase):
+
+    def test_quiz_scoring(self):
+        from django.contrib.auth import get_user_model
+        from .models import (
+            Subject,Lesson, Quiz, Question, AnswerChoice,
+            QuizAttempt, Response
+        )
+
+        student = get_user_model().objects.create_user(
+            username="teststudent",
+            email="student@example.com"
+        )
+        subject = Subject.objects.create(name="Mathematics")
+        lesson = Lesson.objects.create(
+            title="Basic Math",
+           subject=subject,
+            content="Introduction to addition",
+            instructional_method="Worked Examples"
+        )
+
+        quiz = Quiz.objects.create(
+            lesson=lesson,
+            title="Addition Quiz"
+        )
+
+        question = Question.objects.create(
+            quiz=quiz,
+            text="What is 2 + 2?",
+            points=1
+        )
+
+        answer = AnswerChoice.objects.create(
+            question=question,
+            text="4",
+            is_correct=True
+        )
+
+        attempt = QuizAttempt.objects.create(
+            student=student,
+            quiz=quiz
+        )
+
+        Response.objects.create(
+            attempt=attempt,
+            question=question,
+            selected_answer=answer,
+            confidence=5
+        )
+
+        self.assertEqual(attempt.calculate_score(), 100.0)
