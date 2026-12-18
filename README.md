@@ -17,7 +17,10 @@ brightstart/                  ← repo root: project docs
     ├── requirements.txt
     ├── .env.example          ← copy to .env (never commit .env)
     ├── config/               ← settings.py, urls.py, wsgi.py
-    ├── learning/             ← main app: views.py, urls.py, tests.py
+    ├── accounts/             ← User (custom), School, ParentStudent, StudentInterest
+    ├── learning/             ← screens + Subject, Lesson, Quiz, Question, QuizAttempt…
+    ├── reports/              ← ProgressReport
+    ├── tutor/                ← TutorSession, TutorMessage, TutorOutcome, AITutor service
     ├── templates/
     │   ├── base.html         ← shared <head>, HTMX, CSRF
     │   ├── includes/         ← headers, footer, reusable bits
@@ -35,15 +38,19 @@ source venv/bin/activate            # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env                # then set DJANGO_SECRET_KEY (command is in the file)
 python manage.py migrate
+python manage.py createsuperuser    # optional: log in at /admin/ to add data
 python manage.py runserver
 ```
+
+> **Upgrading an older checkout?** BrightStart now uses its own user model
+> (`accounts.User`). Delete your old `db.sqlite3` before running `migrate`.
 
 Open http://127.0.0.1:8000/ for the screen index, which links every storyboard screen.
 
 ## Run the tests
 
 ```bash
-python manage.py test learning
+python manage.py test
 ```
 
 ## Screens

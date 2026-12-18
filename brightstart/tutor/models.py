@@ -1,5 +1,5 @@
 """
-Prototype class realization: AI Tutor (owner: Robert Vander Pyl).
+AI Tutor (owner: Robert Vander Pyl).
 
 Realizes UC-10 (Student interacts with the AI Tutor) from the Sprint 4
 class diagram: TutorSession, TutorMessage, TutorOutcome and the AITutor
@@ -15,14 +15,14 @@ from django.utils import timezone
 
 
 class TutorSession(models.Model):
-    #One help conversation about one missed question
+    # One help conversation about one missed question
 
     class Status(models.TextChoices):
         OPEN = "open", "Open"
         ENDED = "ended", "Ended"
 
     student = models.ForeignKey(
-        settings.AUTH_USER_MODEL, # need to confirm the app and model name
+        settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
         related_name="tutor_sessions",
     )
@@ -32,8 +32,8 @@ class TutorSession(models.Model):
         on_delete=models.CASCADE,
         related_name="tutor_sessions",
     )
-    student_answer = models.TextField(max_length=255, blank=True)
-    status = models.TextField(max_length=10, choices=Status.choices, default=Status.OPEN)
+    student_answer = models.CharField(max_length=255, blank=True)
+    status = models.CharField(max_length=10, choices=Status.choices, default=Status.OPEN)
     started_at = models.DateTimeField(auto_now_add=True)
     ended_at = models.DateTimeField(null=True, blank=True)
 
@@ -41,11 +41,11 @@ class TutorSession(models.Model):
         return f"Session {self.pk} ({self.status})"
 
     def add_message(self, sender, content):
-        #Store one message in this session and return it
+        # Store one message in this session and return it
         return TutorMessage.objects.create(session=self, sender=sender, content=content)
 
     def turn_count(self):
-        #Number of messages the student has sent in this session.
+        # Number of messages the student has sent in this session.
         return self.messages.filter(sender=TutorMessage.Sender.STUDENT).count()
 
     def end(self):
@@ -55,7 +55,7 @@ class TutorSession(models.Model):
 
 
 class TutorMessage(models.Model):
-    #One message sent by the student, the tutor or the system
+    # One message sent by the student, the tutor or the system
 
     class Sender(models.TextChoices):
         STUDENT = "student", "Student"
@@ -72,7 +72,7 @@ class TutorMessage(models.Model):
 
 
 class TutorOutcome(models.Model):
-    #The recorded result of a session (or of declining help)
+    # The recorded result of a session (or of declining help)
 
     session = models.OneToOneField(TutorSession, on_delete=models.CASCADE, related_name="outcome")
     approach_used = models.CharField(max_length=100, blank=True)
@@ -83,7 +83,7 @@ class TutorOutcome(models.Model):
 
     @classmethod
     def record(cls, session, approach_used="", retry_correct=None):
-        #Create the outcome for a session using its current turn count
+        # Create the outcome for a session using its current turn count
         return cls.objects.create(
             session=session,
             approach_used=approach_used,
@@ -93,7 +93,7 @@ class TutorOutcome(models.Model):
 
 
 class AITutor:
-    #The AI Tutor service. A plain class, not a database model
+    # The AI Tutor service. A plain class, not a database model
 
     FRIENDLY_ERROR = "Sorry, I could not help just now. Please try again."
 
@@ -101,11 +101,11 @@ class AITutor:
         self.available = available
 
     def is_available(self):
-        #TODO: find a way to check the if AI service is up
+        # TODO: check whether the AI service is up
         return self.available
 
     def start_session(self, student, question, student_answer=""):
-        #Open a session and send the guiding question
+        # Open a session and send the guiding question
         session = TutorSession.objects.create(
             student=student, question=question, student_answer=student_answer
         )
@@ -116,20 +116,20 @@ class AITutor:
         return session.add_message(TutorMessage.Sender.TUTOR, prompt)
 
     def reply(self, session, student_text):
-        #Store the student's message and answer it
+        # Store the student's message and answer it
         session.add_message(TutorMessage.Sender.STUDENT, student_text)
         if not self.is_available():
             return session.add_message(TutorMessage.Sender.SYSTEM, self.FRIENDLY_ERROR)
-        #TODO: call the real AI service. Give one hint or step, and make sure the returned text never contains the answer
+        # TODO: call the real AI service. Give one hint or step, and make sure the returned text never contains the answer
 
         return session.add_message(TutorMessage.Sender.TUTOR, "Try the first step on its own.")
 
     def finish(self, session, approach_used="", retry_correct=None):
-        #End the session and record the outcome
+        # End the session and record the outcome
         session.end()
         return TutorOutcome.record(session, approach_used, retry_correct)
 
     def decline_help(self, session):
-        #The student chose the option to decline help
+        # The student chose the option to decline help
         session.end()
         return TutorOutcome.objects.create(session=session, help_declined=True)
