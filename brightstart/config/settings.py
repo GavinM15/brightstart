@@ -45,8 +45,14 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'django_htmx',
+    'accounts',
     'learning',
+    'reports',
+    'tutor',
 ]
+
+# BrightStart's own user model (students, tutors, parents, admins).
+AUTH_USER_MODEL = 'accounts.User'
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',

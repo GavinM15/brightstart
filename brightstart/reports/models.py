@@ -1,4 +1,4 @@
-"""Prototype class realization: ProgressReport (owner: Andrew Muleta).
+"""ProgressReport (owner: Andrew Muleta).
 
 Realizes the ProgressReport class from Judah Fralic's "Accounts and Reporting" class
 diagram (Sprint 4), which follows the Sprint 3 ERD. emailToParent() is stubbed until the

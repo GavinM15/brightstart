@@ -1,10 +1,8 @@
+from django.conf import settings
+from django.core.exceptions import ValidationError
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 
-# Create your models here.
-from django.db import models
-from django.conf import settings
-from django.core.validators import MinValueValidator, MaxValueValidator
-from django.core.exceptions import ValidationError
 
 class Subject(models.Model):
     name = models.CharField(max_length=100, unique=True)
@@ -16,10 +14,10 @@ class Subject(models.Model):
 class Lesson(models.Model):
     title = models.CharField(max_length=200)
     subject = models.ForeignKey(
-    Subject,
-    on_delete=models.CASCADE,
-    related_name="lessons"
-)
+        Subject,
+        on_delete=models.CASCADE,
+        related_name="lessons"
+    )
     content = models.TextField()
     instructional_method = models.CharField(max_length=100)
 
