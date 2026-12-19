@@ -1,3 +1,4 @@
+"""App configuration for `learning`: learning content, quizzes and the storyboard screens."""
 from django.apps import AppConfig
 
 

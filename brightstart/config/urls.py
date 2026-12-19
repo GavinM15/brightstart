@@ -1,23 +1,20 @@
 """
-URL configuration for config project.
+Root URL configuration for the BrightStart project.
 
-The `urlpatterns` list routes URLs to views. For more information please see:
-    https://docs.djangoproject.com/en/5.2/topics/http/urls/
-Examples:
-Function views
-    1. Add an import:  from my_app import views
-    2. Add a URL to urlpatterns:  path('', views.home, name='home')
-Class-based views
-    1. Add an import:  from other_app.views import Home
-    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
-Including another URLconf
-    1. Import the include() function: from django.urls import include, path
-    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
+Every request starts here. Django walks `urlpatterns` top to bottom and hands
+the request to the first pattern that matches:
+
+* ``/admin/`` goes to Django's built-in admin site (log in with a superuser).
+* Everything else is delegated to the ``learning`` app's own URL list
+  (``learning/urls.py``), which holds the storyboard screens and HTMX endpoints.
+
+See https://docs.djangoproject.com/en/5.2/topics/http/urls/
 """
 from django.contrib import admin
 from django.urls import include, path
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    # Mounted at the site root, so learning's "login/" is served at /login/.
     path('', include('learning.urls')),
 ]

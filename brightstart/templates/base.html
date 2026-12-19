@@ -1,20 +1,36 @@
 {% load static %}<!DOCTYPE html>
+{% comment %}
+  Site-wide page shell. Every full page extends this and fills in blocks:
+    title, description  - <title> and meta description
+    extra_head          - page-only <style>/<link> tags
+    body_attrs          - attributes for <body>, e.g. ' class="page page--pro"' (note the leading space)
+    body                - the page itself
+    scripts             - page-only <script> tags, loaded after the content
+  HTMX partials in templates/partials/ must NOT extend this file.
+{% endcomment %}
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}BrightStart{% endblock %}</title>
   <meta name="description" content="{% block description %}BrightStart: adaptive K-12 learning.{% endblock %}">
+  {# Fonts: Baloo 2 (student headings) and Lexend (body text). #}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'css/brightstart.css' %}">
-  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
-  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+  {# Third-party files from a CDN are pinned to an exact version and an integrity hash, #}
+  {# so the browser refuses to run them if the CDN ever serves different contents. #}
+  {# If you upgrade a version, update its hash too. #}
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css"
+        integrity="sha384-nblAP2mo2pVPyMQZDw9Xy9Cwgs9lowushAYep4w5+Q9kF4Ibf3n0B/gCMVdR+Vqy" crossorigin="anonymous">
+  <script src="https://unpkg.com/htmx.org@1.9.12/dist/htmx.min.js"
+          integrity="sha384-ujb1lZYygJmzgSwoxRggbCHcjc0rB2XoQrxeTUQyRjrOnlCoYta87iKBWq3EsdM2" crossorigin="anonymous"></script>
   {% block extra_head %}{% endblock %}
 </head>
 {# hx-headers sends the CSRF token with every HTMX request, so hx-post works with Django's CSRF protection. #}
 <body{% block body_attrs %}{% endblock %} hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+  {# Lets keyboard users jump past the header; every page needs an element with id="main". #}
   <a class="skip-link" href="#main">Skip to content</a>
   {% block body %}{% endblock %}
   {% block scripts %}{% endblock %}

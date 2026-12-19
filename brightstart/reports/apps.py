@@ -1,3 +1,4 @@
+"""App configuration for `reports`: progress reports for parents."""
 from django.apps import AppConfig
 
 

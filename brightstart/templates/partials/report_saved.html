@@ -1,5 +1,7 @@
-{# HTMX fragment: save / email confirmation #}
+{# HTMX fragment: save / email confirmation. #}
+{# `emailed` is True only when the teacher clicked "Email Parent" (see views.report_save); #}
+{# a plain "Save" must not claim the parent was emailed. #}
 <div class="alert alert--info" role="status">
   <i class="ph-bold ph-check" aria-hidden="true"></i>
-  <span>Report saved and emailed to Ava's parent. <a href="{% url 'learning:parent_report' %}" style="font-weight:800">Preview what they see&nbsp;→</a></span>
+  <span>{% if emailed %}Report saved and emailed to Ava's parent.{% else %}Report saved.{% endif %} <a href="{% url 'learning:parent_report' %}" style="font-weight:800">Preview what they see&nbsp;→</a></span>
 </div>

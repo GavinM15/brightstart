@@ -1,14 +1,19 @@
+"""URL patterns for the learning app (mounted at the site root in config/urls.py).
+
+Templates link to these by name, e.g. {% url 'learning:quiz' %}, so a path can
+change here without breaking any links.
+"""
 from django.urls import path
 
 from . import views
 
-app_name = "learning"
+app_name = "learning"  # namespace: names are used as "learning:<name>"
 
 urlpatterns = [
-    path("", views.screens, name="screens"),
+    path("", views.screens, name="screens"),  # dev index of every screen
 
     # Storyboard 1: student
-    path("login/", views.login, name="login"),
+    path("login/", views.login_page, name="login"),
     path("subjects/", views.subjects, name="subjects"),
     path("quiz/", views.quiz, name="quiz"),
     path("quiz/retry/", views.quiz_retry, name="quiz_retry"),

@@ -1,4 +1,6 @@
+"""Tests for the accounts app: the custom user model, schools and family links."""
 from django.contrib.auth import get_user_model
+from django.core.exceptions import ValidationError
 from django.db import IntegrityError
 from django.test import TestCase
 
@@ -21,6 +23,10 @@ class AccountModelTests(TestCase):
         self.assertTrue(self.school.check_join_code("  BRIGHT1 "))
         self.assertFalse(self.school.check_join_code("WRONG"))
 
+    def test_check_join_code_handles_missing_code(self):
+        # Regression: None used to crash with AttributeError.
+        self.assertFalse(self.school.check_join_code(None))
+
     def test_transfer_school(self):
         user = User.objects.create_user(username="sam", school=self.school)
         other = School.objects.create(name="Sunrise Middle", join_code="SUN2")
@@ -35,6 +41,20 @@ class AccountModelTests(TestCase):
         self.assertEqual(list(parent.child_links.values_list("student__username", flat=True)), ["sam"])
         with self.assertRaises(IntegrityError):
             ParentStudent.objects.create(parent=parent, student=student, relationship="Mother")
+
+    def test_parent_student_link_validation(self):
+        parent = User.objects.create_user(username="pat", role=User.Role.PARENT)
+        student = User.objects.create_user(username="sam")
+        ParentStudent(parent=parent, student=student, relationship="Father").full_clean()  # valid
+        bad_links = [
+            (parent, parent),    # linked to themselves
+            (student, student),  # linked to themselves
+            (student, parent),   # roles reversed
+        ]
+        for p, s in bad_links:
+            with self.subTest(parent=p.username, student=s.username):
+                with self.assertRaises(ValidationError):
+                    ParentStudent(parent=p, student=s, relationship="x").full_clean()
 
     def test_student_interest_is_unique(self):
         student = User.objects.create_user(username="sam")

@@ -1,11 +1,15 @@
 #!/usr/bin/env python
-"""Django's command-line utility for administrative tasks."""
+"""Django's command-line utility for administrative tasks.
+
+Run it from this folder, e.g. ``python manage.py runserver``, ``migrate`` or ``test``.
+"""
 import os
 import sys
 
 
 def main():
     """Run administrative tasks."""
+    # Point Django at our settings module unless the caller already chose one.
     os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')
     try:
         from django.core.management import execute_from_command_line

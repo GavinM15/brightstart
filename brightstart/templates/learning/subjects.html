@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{# Storyboard 1, panel 2 (UC-01): the student's home screen; choose a subject and an activity. #}
 
 {% block title %}Choose a subject · BrightStart{% endblock %}
 {% block description %}Pick a subject and start an activity on BrightStart.{% endblock %}
@@ -14,6 +15,7 @@
           <p class="sub" style="color:var(--ink-soft);margin-top:4px">Pick a subject to keep moving along your trail.</p>
         </div>
 
+        {# Every tile and button goes to the one prototype quiz for now. #}
         {% url 'learning:quiz' as quiz_url %}
         <!-- Subject tiles -->
         <div class="subject-tiles">

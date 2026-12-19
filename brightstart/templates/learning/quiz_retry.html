@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{# Storyboard 1, panel 5 (UC-10): the student retries the question after getting help. #}
 
 {% block title %}Try again · BrightStart{% endblock %}
 {% block description %}Retry the question after help from the tutor.{% endblock %}
@@ -18,8 +19,12 @@
           <p class="quiz__meta">Adding fractions quest</p>
           <h1 class="quiz__q" id="q-head">What is <sup>1</sup>&frasl;<sub>2</sub> + <sup>1</sup>&frasl;<sub>4</sub>?</h1>
 
+          {# On a successful check: highlight the right answer and disable the button. #}
+          {# On a failed request, change nothing so the student can try again. #}
+          {# PROTOTYPE: data-correct below marks the right answer in the HTML, where a student could find it #}
+          {# with "View source". Once grading is real, the server's response should say which answer was correct. #}
           <form hx-post="{% url 'learning:quiz_retry_check' %}" hx-target="#quiz-feedback" hx-swap="innerHTML"
-                hx-on::after-request="document.querySelector('.answer[data-correct]').classList.add('is-correct'); this.querySelector('[type=submit]').disabled=true;">
+                hx-on::after-request="if (event.detail.successful) { document.querySelector('.answer[data-correct]').classList.add('is-correct'); this.querySelector('[type=submit]').disabled = true; }">
             <fieldset class="answers" style="border:0;padding:0;margin:0">
               <legend class="visually-hidden">Choose your answer</legend>
               <label class="answer"><input type="radio" name="answer" value="a" class="visually-hidden"><span class="answer__key">A</span> <sup>2</sup>&frasl;<sub>6</sub></label>
@@ -28,6 +33,8 @@
               <label class="answer"><input type="radio" name="answer" value="d" class="visually-hidden"><span class="answer__key">D</span> <sup>2</sup>&frasl;<sub>4</sub></label>
             </fieldset>
 
+            {# Confidence check-in (from the project brief). #}
+            {# NOTE: Response.confidence stores 1-5; map low/mid/high onto that scale when grading is built. #}
             <div class="confidence">
               <p class="confidence__q">Feeling more sure this time?</p>
               <div class="confidence__opts" role="radiogroup" aria-label="How sure are you?">

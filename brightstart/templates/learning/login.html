@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{# Storyboard 1, panel 1 (UC-02): log in. A failed login shows one general error message. #}
 
 {% block title %}Log in · BrightStart{% endblock %}
 {% block description %}BrightStart: adaptive K-12 learning. Sign in to continue.{% endblock %}
@@ -37,6 +38,7 @@
           <h1>Ready for today's adventure?</h1>
           <p class="tagline">Log in and pick up where you left off.</p>
 
+          {# The login_submit fragment (error message) is swapped in here. #}
           <div id="login-msg" aria-live="polite" style="margin-bottom:14px"></div>
 
           <form hx-post="{% url 'learning:login_submit' %}" hx-target="#login-msg" hx-swap="innerHTML">

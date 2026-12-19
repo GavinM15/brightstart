@@ -335,6 +335,9 @@ img, svg { display: block; }
   font-weight: 700; background: var(--blue-100); border: 2px solid var(--blue); color: var(--blue-700);
 }
 .answer.is-selected { background: var(--blue-100); }
+/* The radio inside each answer is visually hidden, so its focus ring would be
+   invisible. Draw the ring on the whole answer instead, for keyboard users. */
+.answer:has(input:focus-visible) { outline: 3px solid var(--sun-700); outline-offset: 2px; }
 .answer.is-selected .answer__key { background: var(--blue); color: #fff; }
 .answer.is-correct { border-color: var(--success); background: #E4F4EC; box-shadow: 0 3px 0 rgba(23,120,80,.22); }
 .answer.is-correct .answer__key { background: var(--success); border-color: var(--success); color: #fff; }
@@ -351,6 +354,8 @@ img, svg { display: block; }
 .conf:hover { border-color: var(--blue); }
 .conf input { position: absolute; opacity: 0; width: 0; height: 0; }
 .conf:has(input:checked) { background: var(--blue); border-color: var(--blue); color: #fff; }
+/* Same as .answer above: show keyboard focus on the visible pill, not the hidden radio. */
+.conf:has(input:focus-visible) { outline: 3px solid var(--sun-700); outline-offset: 2px; }
 .conf .dotc { width: 10px; height: 10px; border-radius: 50%; }
 .conf--low  .dotc { background: var(--berry); }
 .conf--mid  .dotc { background: var(--sun); }

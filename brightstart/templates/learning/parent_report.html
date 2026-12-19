@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{# Storyboard 2, panel 3 (UC-03, UC-04): the plain-language report a parent receives. #}
 
 {% block title %}My child's report · BrightStart{% endblock %}
 {% block description %}A plain-language progress report with at-home practice.{% endblock %}
@@ -15,7 +16,9 @@
           <h1>Ava's Report</h1>
           <p class="sub">Grade 4. Prepared by Ms. Carter for the weeks of November 3-14.</p>
         </div>
-        <a class="btn btn--ghost" href="#" download>
+        {# TODO: link to the generated PDF. (The old `download` attribute on href="#" made the browser #}
+        {# save this HTML page as a file, so it was removed until there is a real PDF to download.) #}
+        <a class="btn btn--ghost" href="#">
           <i class="ph-bold ph-download-simple" aria-hidden="true"></i>
           Download PDF
         </a>

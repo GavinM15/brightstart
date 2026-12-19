@@ -1,9 +1,11 @@
+"""Admin pages for the AI tutor (available at /admin/)."""
 from django.contrib import admin
 
 from .models import TutorMessage, TutorOutcome, TutorSession
 
 
 class TutorMessageInline(admin.TabularInline):
+    """Show the whole conversation on the session's page."""
     model = TutorMessage
     extra = 0
 

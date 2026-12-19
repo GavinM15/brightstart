@@ -1,3 +1,4 @@
+"""App configuration for `accounts`: user accounts, schools and family links."""
 from django.apps import AppConfig
 
 

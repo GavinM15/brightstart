@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{# Storyboard 2, panel 2 (UC-04): a teacher builds a report, then saves it or emails the parent. #}
 
 {% block title %}Generate a report · BrightStart{% endblock %}
 {% block description %}Build a progress report and share it with the parent.{% endblock %}
@@ -20,6 +21,7 @@
         <!-- Builder form -->
         <section class="card" aria-labelledby="gr-h">
           <h2 id="gr-h" style="margin-bottom:18px">Report details</h2>
+          {# Both submit buttons are named "action"; HTMX sends the value of whichever one was clicked. #}
           <form hx-post="{% url 'learning:report_save' %}" hx-target="#report-status" hx-swap="innerHTML">
             <div class="field">
               <label for="student">Student</label>

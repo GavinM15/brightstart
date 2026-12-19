@@ -1,3 +1,4 @@
+"""Tests for ProgressReport."""
 from datetime import date
 
 from django.contrib.auth import get_user_model
@@ -23,6 +24,14 @@ class ProgressReportTests(TestCase):
         with self.assertRaises(ValidationError):
             ProgressReport.generate(self.tutor, self.student, date(2026, 9, 30), date(2026, 9, 1))
         self.assertFalse(ProgressReport.objects.exists())
+
+    def test_model_validation_rejects_end_before_start(self):
+        # Regression: only generate() used to check this, so the admin could
+        # save a report that ended before it started.
+        report = ProgressReport(student=self.student, tutor=self.tutor,
+                                start_date=date(2026, 9, 30), end_date=date(2026, 9, 1))
+        with self.assertRaises(ValidationError):
+            report.full_clean()
 
     def test_email_to_parent_is_not_built_yet(self):
         report = ProgressReport.generate(self.tutor, self.student, date(2026, 9, 1), date(2026, 9, 30))

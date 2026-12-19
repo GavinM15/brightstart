@@ -1,9 +1,12 @@
-<!-- Client-side answer-selection highlight -->
+{# Client-side answer-selection highlight for the quiz pages. #}
+{# Each answer is a <label class="answer"> wrapping a visually hidden radio button. #}
 <script>
-  document.querySelectorAll('.answer').forEach(function (el) {
-    el.addEventListener('click', function () {
+  // Listen for "change" on the radio buttons rather than "click" on the labels,
+  // so choosing an answer with the keyboard (arrow keys) updates the highlight too.
+  document.querySelectorAll('.answer input[type=radio]').forEach(function (input) {
+    input.addEventListener('change', function () {
       document.querySelectorAll('.answer').forEach(function (a) { a.classList.remove('is-selected'); });
-      el.classList.add('is-selected');
+      input.closest('.answer').classList.add('is-selected');
     });
   });
 </script>

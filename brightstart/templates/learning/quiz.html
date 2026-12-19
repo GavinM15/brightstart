@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{# Storyboard 1, panel 3 (UC-10): the student answers a question and misses it. #}
 
 {% block title %}Adding fractions quiz · BrightStart{% endblock %}
 {% block description %}Practice quiz with supportive help when you miss a question.{% endblock %}
@@ -14,8 +15,10 @@
           <p class="quiz__meta">Adding fractions quest</p>
           <h1 class="quiz__q" id="q-head">What is <sup>1</sup>&frasl;<sub>2</sub> + <sup>1</sup>&frasl;<sub>4</sub>?</h1>
 
+          {# After a successful check, disable the button so the answer can't be resubmitted. #}
+          {# If the request fails (network error, server error), leave it enabled so the student can try again. #}
           <form hx-post="{% url 'learning:quiz_check' %}" hx-target="#quiz-feedback" hx-swap="innerHTML"
-                hx-on::after-request="this.querySelector('[type=submit]').disabled=true">
+                hx-on::after-request="if (event.detail.successful) this.querySelector('[type=submit]').disabled = true;">
             <fieldset class="answers" style="border:0;padding:0;margin:0">
               <legend class="visually-hidden">Choose your answer</legend>
               <label class="answer"><input type="radio" name="answer" value="a" class="visually-hidden"><span class="answer__key">A</span> <sup>2</sup>&frasl;<sub>6</sub></label>
@@ -24,7 +27,8 @@
               <label class="answer"><input type="radio" name="answer" value="d" class="visually-hidden"><span class="answer__key">D</span> <sup>2</sup>&frasl;<sub>4</sub></label>
             </fieldset>
 
-            <!-- Confidence check-in (from the project brief) -->
+            {# Confidence check-in (from the project brief). #}
+            {# NOTE: Response.confidence stores 1-5; map low/mid/high onto that scale when grading is built. #}
             <div class="confidence">
               <p class="confidence__q">Before you check, how sure are you?</p>
               <div class="confidence__opts" role="radiogroup" aria-label="How sure are you?">
@@ -39,6 +43,7 @@
             </div>
           </form>
 
+          {# The quiz_check fragment ("Not quite!") is swapped in here; aria-live announces it to screen readers. #}
           <div id="quiz-feedback" aria-live="polite"></div>
         </section>
       </div>
